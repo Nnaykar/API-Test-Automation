@@ -1,0 +1,1330 @@
+{
+	"info": {
+		"_postman_id": "3d040989-cbf6-4471-a548-08154334509f",
+		"name": "Loan eligibility Copy",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "37052120",
+		"_collection_link": "https://red-desert-356742.postman.co/workspace/Loans~baa12ebb-4e63-45b7-8660-b4cce5d5d5a8/collection/37052120-3d040989-cbf6-4471-a548-08154334509f?action=share&source=collection_link&creator=37052120"
+	},
+	"item": [
+		{
+			"name": "Auth service Copy",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "ChannelId",
+						"value": "PM",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"Username\": \"Tl03PwhtaUChcxgsFefWBqjlow9VCUroKTaK2SQFUvxJK4ATtIgxwCeOwnLyiUbZydEc1pseCOtP2S1D2rSahkWC4J6fSrmSddehK1Safjc8SHLXQrIaFfl/eMSUhV256UFh5WCvVmsbjoQ14zC6kovaiZBZd8ibtESqy5mO4Hg=\",\r\n    \"Password\": \"Ka0f1+BCCt+klwANsKB2qrQHFUraMr46Vm129JNSaQSGEwqldMY49PCEjDoPp4iB6/yAjP4xWWFAERlKe8ClDs4L9wvDa+jopvFCJx1385vmL4FWk8h1pA/liw1TFK+hcvuMPd7YHIh8l5ZCE914Ij3qbcg1g8I2a5+Nm3H5cWU=\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://gtapitest2.gtbank.com/AuthService/api/v1/Login",
+					"protocol": "https",
+					"host": [
+						"gtapitest2",
+						"gtbank",
+						"com"
+					],
+					"path": [
+						"AuthService",
+						"api",
+						"v1",
+						"Login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Eligibility Utilization",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IlBNIiwicHJpbWFyeXNpZCI6IjEwLjAuMi4zMSIsIm5iZiI6MTc0NzkyNTQ0NSwiZXhwIjoxNzQ3OTMyNjQ1LCJpYXQiOjE3NDc5MjU0NDUsImlzcyI6IkdUQmFuayIsImF1ZCI6IkF1ZGllbmNlIn0.B9ed8nuGyOLXIRc3khMHcyd4wGIIMSU5smdHa1QoAcE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "channelId",
+						"value": "pm",
+						"type": "text"
+					},
+					{
+						"key": "username",
+						"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+						"type": "text"
+					},
+					{
+						"key": "requestId",
+						"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://10.0.6.229/LoanService/api/v1/Loan/Eligibility?CustomerNumber=R035776637&loanType=6",
+					"protocol": "https",
+					"host": [
+						"10",
+						"0",
+						"6",
+						"229"
+					],
+					"path": [
+						"LoanService",
+						"api",
+						"v1",
+						"Loan",
+						"Eligibility"
+					],
+					"query": [
+						{
+							"key": "CustomerNumber",
+							"value": "R035776637"
+						},
+						{
+							"key": "loanType",
+							"value": "6"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Eligible but have not taken QC",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R035776637&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:40:21 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"responseCode\": \"00\",\n    \"responseDescription\": \"Success\",\n    \"isSuccess\": true,\n    \"data\": {\n        \"accountNumber\": \"0933384247\",\n        \"eligibleAmount\": 3862887,\n        \"haveUtilizedLoan\": \"N\"\n    }\n}"
+				},
+				{
+					"name": "Other loan type",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R039474850&loanType=8",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R039474850"
+								},
+								{
+									"key": "loanType",
+									"value": "8"
+								}
+							]
+						}
+					},
+					"status": "Internal Server Error",
+					"code": 500,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:47:18 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"Exception Error\",\n    \"status\": 500,\n    \"responseCode\": \"96\",\n    \"isSuccess\": false,\n    \"errors\": \"This feature is not available for FoodLoan\"\n}"
+				},
+				{
+					"name": "Eligible and has taken QC",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R039474850&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R039474850"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:52:17 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"responseCode\": \"00\",\n    \"responseDescription\": \"Success\",\n    \"isSuccess\": true,\n    \"data\": {\n        \"accountNumber\": \"0913335939\",\n        \"eligibleAmount\": 1880179,\n        \"haveUtilizedLoan\": \"Y\"\n    }\n}"
+				},
+				{
+					"name": "Without username",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text",
+								"disabled": true
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R039474850&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R039474850"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:52:57 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"type\": \"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\n    \"title\": \"One or more validation errors occurred.\",\n    \"status\": 400,\n    \"errors\": {\n        \"Username\": [\n            \"The Username field is required.\"\n        ]\n    },\n    \"traceId\": \"00-f4cfb112d9c8cc6134739c5188a20faf-c47e8b46e91f08ae-00\"\n}"
+				},
+				{
+					"name": "Without requestId",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R039474850&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R039474850"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:54:06 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"One or more validations failed\",\n    \"status\": 400,\n    \"responseCode\": \"01\",\n    \"isSuccess\": false,\n    \"errors\": \"RequestId is Invalid\"\n}"
+				},
+				{
+					"name": "Not eligible",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R040776611&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R040776611"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 13:44:22 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"No Record\",\n    \"status\": 422,\n    \"responseCode\": \"25\",\n    \"isSuccess\": false,\n    \"errors\": \"The Customer is not profiled for this product\"\n}"
+				},
+				{
+					"name": "Invalid requestId",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "RQAX4l9QBnOrkckV6vJKmw09FLLLVXL3/qj7KTuueahlmZbrVjmitpI6cDXLypxNdcLQRLsLvhaO7UxH8ppdYgoWGsMHmCcqhqIPcU/PM+B7+SOq5Kr5AEupRJVYySs3U8YLWWOqpDD43AFhHfdA13yJxv3hIgk3Km6NIe1tVkI=",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R035776637&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 13:51:24 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"One or more validations failed\",\n    \"status\": 400,\n    \"responseCode\": \"01\",\n    \"isSuccess\": false,\n    \"errors\": \"Request Id can only contain _ | - and alphanumerics\"\n}"
+				},
+				{
+					"name": "Invalid username",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "fny1MSd+JwsBr9F+jGmrRLLP8xeiIThiOv1ABWITPRuwwrDCzGeJajxTP9Q9/3ik7anKeQ7V7s8NL+nkYyofB6bsebVqf02vG4fgbdEWUpTHidt2gXBVsKmeTOsaRyDEKQPWBIsQvu99eAVJGv/WyOiFiYoRk6E/TSWEff8ejcc=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "J+bck0qZZlBhKFcs4L8lc/x8P1l8/OH35+idvv3mMk586k1xGl80TXeEvAqioIG0mgV3CDlhul38fnY2qsCHx2vO++rcN6Zv9b7dOSMOTMIkyS69u+AQqxZRdeBWSXbauJtlsjJCkdwHikKRZJOFgcW/wCX06YD7aJl8xsaC1Og=",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R035776637&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 13:52:39 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"One or more validations failed\",\n    \"status\": 400,\n    \"responseCode\": \"01\",\n    \"isSuccess\": false,\n    \"errors\": \"Username can only contain . - _ and alphanumerics\"\n}"
+				},
+				{
+					"name": "Invalid loan type",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "JgurdrXSAZtgA8LK/I4DPDaOND1Nf1Fmo7JLFxc4ZimoNFzg0zpaRQh0F36qgpAlYW5B0lzEF+B4iTg0NjpSqAl5mqkk2NxOx8lfLirqCHCmQlC5pPlWnKiIEcgMuXSw/+G463LxohCrS8ZLFsxP/R3/up0MeqzCSgnuInG0W1o=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "VwtFfpph+GHS8Zzl6PyDqnDACfvAdXS3YphAM3bbgx82v5DbudFi2Oy5Lq218UTH4RY+DBJzKB921d5Oa0f8xJnJJGOZyAaWMFJcFbCpn3JDCpX+dAq0Av8MjF5f7+DHKbl/fbUAqmhIFvqPKKOV5w/N5Yq74nCBZF0QgYvElw4=",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://10.0.6.229/dev/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R035776637&loanType=ab",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"dev",
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "ab"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 15:17:05 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"type\": \"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\n    \"title\": \"One or more validation errors occurred.\",\n    \"status\": 400,\n    \"errors\": {\n        \"loanType\": [\n            \"The value 'ab' is not valid.\"\n        ]\n    },\n    \"traceId\": \"00-5a350c440d14d72aae0ea29b506cd04f-d0184f77aee13252-00\"\n}"
+				},
+				{
+					"name": "CustomerNumber is required",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "JgurdrXSAZtgA8LK/I4DPDaOND1Nf1Fmo7JLFxc4ZimoNFzg0zpaRQh0F36qgpAlYW5B0lzEF+B4iTg0NjpSqAl5mqkk2NxOx8lfLirqCHCmQlC5pPlWnKiIEcgMuXSw/+G463LxohCrS8ZLFsxP/R3/up0MeqzCSgnuInG0W1o=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "VwtFfpph+GHS8Zzl6PyDqnDACfvAdXS3YphAM3bbgx82v5DbudFi2Oy5Lq218UTH4RY+DBJzKB921d5Oa0f8xJnJJGOZyAaWMFJcFbCpn3JDCpX+dAq0Av8MjF5f7+DHKbl/fbUAqmhIFvqPKKOV5w/N5Yq74nCBZF0QgYvElw4=",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://10.0.6.229/dev/LoanService/api/v1/loan/eligibility/utilization?loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"dev",
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637",
+									"disabled": true
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 15:17:36 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"One or more validations failed\",\n    \"status\": 400,\n    \"responseCode\": \"01\",\n    \"isSuccess\": false,\n    \"errors\": \"Customer Number is required\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Eligibility",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IlBNIiwicHJpbWFyeXNpZCI6IjEwLjAuMi4zMSIsIm5iZiI6MTc1NTc5NTczNSwiZXhwIjoxNzU1ODAyOTM1LCJpYXQiOjE3NTU3OTU3MzUsImlzcyI6IkdUQmFuayIsImF1ZCI6IkF1ZGllbmNlIn0.v8VP_98d7TDnVVwo_U_D5gQZW52Jec9GYJmtUv2Lv5Q",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "channelId",
+						"value": "PM",
+						"type": "text"
+					},
+					{
+						"key": "username",
+						"value": "eh114AjNb/B+4uillKkrPU6wXeRCZUlEmtQzdKc7fbA8cDaotxcNE77v2OuDjsXmLzZcorNJUcUTvr2ouMImiGf88l8WNd8YqJT2qaQ5miZg1Rkz9g2l4wTG4LC7qgGbiuQSAAQXWkT5AFjyBoPYF20Yiai64laMmst+dh3lmx8=",
+						"type": "text"
+					},
+					{
+						"key": "requestId",
+						"value": "uTXPnPp39p4zjCWv4xwVKhxznj9tpTMsoHFXXa18kPfb5tmbaPYlJ5AY9VMoDo/1oaA1ABjShvt3030dQhnCivoLuEpzl1g9a9km9zT+7/w5/ymvUatPdb0HGbhKulwv0ReX75Gv09Z5vp2gTjLNhgOXZvoo1IJ8VGVKYKOPSQ4=",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://gtapitest2.gtbank.com/dev/LoanService/api/v1/loan/eligibility?CustomerNumber=R025417890&loanType=6",
+					"protocol": "https",
+					"host": [
+						"gtapitest2",
+						"gtbank",
+						"com"
+					],
+					"path": [
+						"dev",
+						"LoanService",
+						"api",
+						"v1",
+						"loan",
+						"eligibility"
+					],
+					"query": [
+						{
+							"key": "CustomerNumber",
+							"value": "R025417890"
+						},
+						{
+							"key": "loanType",
+							"value": "6"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Eligible but have not taken QC",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R035776637&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:40:21 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"responseCode\": \"00\",\n    \"responseDescription\": \"Success\",\n    \"isSuccess\": true,\n    \"data\": {\n        \"accountNumber\": \"0933384247\",\n        \"eligibleAmount\": 3862887,\n        \"haveUtilizedLoan\": \"N\"\n    }\n}"
+				},
+				{
+					"name": "Eligible and has taken QC",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "ChannelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "lrcjPg7lWDGT2UznPeXvhETBq8CQw2FjXWyFPktWBAwCNmSUN6rEtf1Wpr640/0uIrkM/9FJEU8lzeoWLKH2yu52+SoePjkDZJso4SzPhmJxMfSAjPzCvpA8+QeQujTL8mOCxAcxHX5p2l5RaHtRf+3y9HffDF0mCm1pDl4an7A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "b6IEfjP0yW+puW9ClHw7ms0HY2HOVs8SO/ONV8Q9Ne7VPqYZfA7AcFAvCHbWR4h4PpUEO5WqcXUZU+fxZKS6g2HY10sIJEzVkzvaaUA0hzdWW3X0XUeGBxizUdGR/obJ0r8KllFAKrnwEEMoCWKlkN1AMpFmqJiLd5bl9G09qms=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/loan/eligibility/utilization?CustomerNumber=R039474850&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"loan",
+								"eligibility",
+								"utilization"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R039474850"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Mon, 04 Aug 2025 12:52:17 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"responseCode\": \"00\",\n    \"responseDescription\": \"Success\",\n    \"isSuccess\": true,\n    \"data\": {\n        \"accountNumber\": \"0913335939\",\n        \"eligibleAmount\": 1880179,\n        \"haveUtilizedLoan\": \"Y\"\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "Loan eligibility",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IlBNIiwicHJpbWFyeXNpZCI6IjEwLjAuMi4zMSIsIm5iZiI6MTc0NzkyNTQ0NSwiZXhwIjoxNzQ3OTMyNjQ1LCJpYXQiOjE3NDc5MjU0NDUsImlzcyI6IkdUQmFuayIsImF1ZCI6IkF1ZGllbmNlIn0.B9ed8nuGyOLXIRc3khMHcyd4wGIIMSU5smdHa1QoAcE",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "channelId",
+						"value": "pm",
+						"type": "text"
+					},
+					{
+						"key": "username",
+						"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+						"type": "text"
+					},
+					{
+						"key": "requestId",
+						"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://10.0.6.229/LoanService/api/v1/Loan/Eligibility?CustomerNumber=R035776637&loanType=6",
+					"protocol": "https",
+					"host": [
+						"10",
+						"0",
+						"6",
+						"229"
+					],
+					"path": [
+						"LoanService",
+						"api",
+						"v1",
+						"Loan",
+						"Eligibility"
+					],
+					"query": [
+						{
+							"key": "CustomerNumber",
+							"value": "R035776637"
+						},
+						{
+							"key": "loanType",
+							"value": "6"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Sample",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "channelId",
+								"value": "PM",
+								"type": "text"
+							},
+							{
+								"key": "username",
+								"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+								"type": "text"
+							},
+							{
+								"key": "requestId",
+								"value": "hadDDuqT/kABIFGjlxovbt7TJLhUMkcarWuN9AmQxhiseu9dHaRd/xPuv2AeaUDH9atwrDhGVVORgjOBVHS7JT/kyII+fQqQJNMedH3FD7nd5cc5H/HS0zzxpgkvXGOK19FMoxZkL5rrIBN0JAtQrVrOh5ExRXlUwuuPz0ovN0A=",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "https://10.0.6.229/LoanService/api/v1/Loan/Eligibility?CustomerNumber=R035776637&loanType=6",
+							"protocol": "https",
+							"host": [
+								"10",
+								"0",
+								"6",
+								"229"
+							],
+							"path": [
+								"LoanService",
+								"api",
+								"v1",
+								"Loan",
+								"Eligibility"
+							],
+							"query": [
+								{
+									"key": "CustomerNumber",
+									"value": "R035776637"
+								},
+								{
+									"key": "loanType",
+									"value": "6"
+								}
+							]
+						}
+					},
+					"status": "Unprocessable Entity",
+					"code": 422,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/problem+json; charset=utf-8"
+						},
+						{
+							"key": "Server",
+							"value": "Microsoft-IIS/10.0"
+						},
+						{
+							"key": "api-supported-versions",
+							"value": "1"
+						},
+						{
+							"key": "X-Powered-By",
+							"value": "ASP.NET"
+						},
+						{
+							"key": "Date",
+							"value": "Thu, 22 May 2025 18:20:50 GMT"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"title\": \"You're almost there! Please provide your email address using the Self Service feature on Internet Banking or at any GTBank branch, to complete the loan disbursement process.\",\n    \"status\": 422,\n    \"responseCode\": \"40\",\n    \"isSuccess\": false,\n    \"errors\": \"You're almost there! Please provide your email address using the Self Service feature on Internet Banking or at any GTBank branch, to complete the loan disbursement process.\"\n}"
+				}
+			]
+		}
+	]
+}
